@@ -1,0 +1,11 @@
+{
+  "name": "equinn-hsmt-background-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Background Netlify scanner for the EQuinn HSMT intermarket divergence strategy",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "luxon": "^3.6.1"
+  }
+}

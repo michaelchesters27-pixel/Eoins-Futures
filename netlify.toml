@@ -1,0 +1,41 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/state"
+  to = "/.netlify/functions/state"
+  status = 200
+
+[[redirects]]
+  from = "/api/manual-scan"
+  to = "/.netlify/functions/manual-scan"
+  status = 200
+
+[[redirects]]
+  from = "/api/settings"
+  to = "/.netlify/functions/settings"
+  status = 200
+
+[[redirects]]
+  from = "/api/save-settings"
+  to = "/.netlify/functions/save-settings"
+  status = 200
+
+[[redirects]]
+  from = "/api/reset-settings"
+  to = "/.netlify/functions/reset-settings"
+  status = 200
+
+[functions]
+  node_bundler = "esbuild"
+
+# Wake every minute on weekdays. Backend New York session logic decides whether an
+# active scan is due and whether new setups are allowed.
+[functions."scan-active"]
+  schedule = "* * * * 1-5"
+
+# Wake every 5 minutes on weekdays. Backend New York session logic decides whether
+# monitor-only tracking is due.
+[functions."scan-monitor"]
+  schedule = "*/5 * * * 1-5"
